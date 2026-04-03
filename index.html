@@ -106,12 +106,12 @@
     }
     .nav-logo {
       font-family: var(--serif);
-      font-size: 1.18rem;
-      font-weight: 400;
+      font-size: 1.35rem;
+      font-weight: 500;
       letter-spacing: .04em;
       color: var(--ink);
     }
-    .nav-logo span { color: var(--blush); }
+    .nav-logo span { color: var(--blush); font-style: italic; }
     .nav-links {
       display: flex;
       gap: 2.4rem;
@@ -152,112 +152,7 @@
     .nav-cta:hover { background: #b5827c !important; }
     .nav-cta.active { background: #b5827c !important; }
 
-    /* ── NAV CONTACT DROPDOWN ───────────────────────── */
-    .nav-contact-wrap { position: relative; }
-    .nav-dropdown {
-      display: none;
-      position: absolute;
-      top: calc(100% + 14px);
-      right: 0;
-      width: 340px;
-      background: var(--white);
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      box-shadow: 0 8px 40px rgba(37,35,32,.10), 0 2px 8px rgba(37,35,32,.06);
-      z-index: 200;
-      overflow: hidden;
-      animation: dropIn .2s ease;
-    }
-    .nav-dropdown.open { display: block; }
-    @keyframes dropIn {
-      from { opacity: 0; transform: translateY(-8px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    /* small arrow pointer */
-    .nav-dropdown::before {
-      content: '';
-      position: absolute;
-      top: -6px; right: 18px;
-      width: 11px; height: 11px;
-      background: var(--white);
-      border-top: 1px solid var(--rule);
-      border-left: 1px solid var(--rule);
-      transform: rotate(45deg);
-    }
-    .nd-header {
-      background: var(--blush-pale);
-      padding: .9rem 1.2rem;
-      border-bottom: 1px solid var(--rule);
-    }
-    .nd-clinic {
-      font-size: .7rem;
-      font-weight: 500;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--blush);
-      margin-bottom: .15rem;
-    }
-    .nd-clinic-name {
-      font-family: var(--serif);
-      font-size: 1rem;
-      font-weight: 400;
-      color: var(--ink);
-    }
-    .nd-body { padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: .75rem; }
-    .nd-phone {
-      display: flex;
-      align-items: center;
-      gap: .8rem;
-      background: var(--blush);
-      color: var(--white);
-      border-radius: 3px;
-      padding: .7rem 1rem;
-      font-family: var(--serif);
-      font-size: 1.3rem;
-      font-weight: 400;
-      letter-spacing: .04em;
-      transition: background .2s;
-      text-decoration: none;
-    }
-    .nd-phone:hover { background: #b5827c; }
-    .nd-phone-label {
-      font-family: var(--sans);
-      font-size: .68rem;
-      font-weight: 500;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      opacity: .85;
-      display: block;
-      margin-bottom: .1rem;
-    }
-    .nd-row {
-      display: flex;
-      align-items: flex-start;
-      gap: .7rem;
-      font-size: .84rem;
-      color: var(--ink-mid);
-      line-height: 1.45;
-    }
-    .nd-row-icon { font-size: .9rem; min-width: 1.1rem; padding-top: .05rem; }
-    .nd-row a { color: var(--blush); }
-    .nd-row a:hover { text-decoration: underline; }
-    .nd-footer {
-      padding: .75rem 1.2rem;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      align-items: center;
-      gap: .5rem;
-    }
-    .nd-footer a {
-      font-size: .76rem;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      color: var(--ink-light);
-      font-weight: 500;
-      transition: color .2s;
-    }
-    .nd-footer a:hover { color: var(--blush); }
-    .nd-footer-sep { color: var(--rule); font-size: .8rem; }
+
 
     /* Hamburger */
     .hamburger {
@@ -339,14 +234,25 @@
     .hero-eyebrow .line { flex: 1; max-width: 48px; height: 1px; background: var(--blush); }
     .hero-title {
       font-family: var(--serif);
-      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-size: clamp(2.4rem, 7vw, 4.7rem);
       font-weight: 300;
       line-height: 1.12;
       letter-spacing: -.01em;
       color: var(--ink);
       margin-bottom: 1rem;
     }
+    .hero-subtitle{font-size: clamp(2.3rem, 7vw, 4.7rem);}
     .hero-title em { font-style: italic; color: var(--blush); }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 9vw, 6.8rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: .02em;
+      color: var(--ink);
+      margin-bottom: .6rem;
+    }
+    .hero-name span { color: var(--blush); font-style: italic; }
     .hero-subtitle {
       font-family: var(--serif);
       font-size: clamp(1.1rem, 2.5vw, 1.45rem);
@@ -1031,41 +937,7 @@
         <li><a href="#om-meg">Om meg</a></li>
         <li><a href="#tjenester">Tjenester</a></li>
         <li><a href="#tilnaerming">Tilnærming</a></li>
-        <li class="nav-contact-wrap">
-          <button class="nav-cta" id="nav-kontakt-btn" aria-expanded="false" aria-haspopup="true">Kontakt ▾</button>
-          <div class="nav-dropdown" id="nav-dropdown" role="dialog" aria-label="Kontaktinformasjon">
-            <div class="nd-header">
-              <div class="nd-clinic">Tilknyttet klinikk</div>
-              <div class="nd-clinic-name">Storo og Nydalen Mensendieck-Fysioterapi</div>
-            </div>
-            <div class="nd-body">
-              <a href="tel:+4722220850" class="nd-phone">
-                <span>📞</span>
-                <span>
-                  <span class="nd-phone-label">Ring for time</span>
-                  22 22 08 50
-                </span>
-              </a>
-              <div class="nd-row">
-                <span class="nd-row-icon">✉</span>
-                <span><a href="mailto:storo@mensendieck-fysioterapi.no">storo@mensendieck-fysioterapi.no</a></span>
-              </div>
-              <div class="nd-row">
-                <span class="nd-row-icon">📍</span>
-                <span>Vitaminveien 6, 0843 Oslo</span>
-              </div>
-              <div class="nd-row">
-                <span class="nd-row-icon">🌐</span>
-                <span><a href="https://www.mensendieck-fysioterapi.no" target="_blank" rel="noopener">mensendieck-fysioterapi.no</a></span>
-              </div>
-            </div>
-            <div class="nd-footer">
-              <a href="#kontakt" onclick="closeDropdown()">Se kart og mer info</a>
-              <span class="nd-footer-sep">·</span>
-              <a href="https://www.instagram.com/bekkenbunnen/" target="_blank" rel="noopener">@bekkenbunnen</a>
-            </div>
-          </div>
-        </li>
+        <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
       </ul>
       <button class="hamburger" id="hamburger" aria-label="Meny" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -1087,21 +959,21 @@
     <div class="hero-bg-circle hero-bg-circle-1"></div>
     <div class="hero-bg-circle hero-bg-circle-2"></div>
     <div class="hero-content">
-      <div class="hero-eyebrow reveal">
-        <span class="line"></span>
-        <span class="label">Spesialist i kvinnehelse · Oslo</span>
-        <span class="line"></span>
+      <div class="hero-eyebrow reveal">        
+        
+       
       </div>
-      <h1 class="hero-title reveal reveal-delay-1">
-        Kropp, seksualitet<br>og <em>velvære</em>
+      <div class="hero-name reveal reveal-delay-1">Jenny <span>Toftner</span></div>
+      <h1 class="hero-title reveal reveal-delay-2">
+        Fysioterapeut spesialist kvinnehelse. Autorisert klinisk sexolog og parterapeut. 
       </h1>
-      <p class="hero-subtitle reveal reveal-delay-2">
-        Faglig trygg hjelp for hele deg — fra bekkenbunnen til det intime.
+      <p class="hero-subtitle reveal reveal-delay-3">
+        Faglig trygg hjelp for hele deg.
       </p>
-      <p class="hero-desc reveal reveal-delay-3">
-        Jeg er fysioterapeut med spesialisering i kvinnehelse, autorisert klinisk sexolog og parterapeut. Hos meg får du et rolig, respektfullt rom der du kan snakke åpent om det som er vanskelig — uten henvisning.
+      <p class="hero-desc reveal reveal-delay-4">
+        Hos meg får du et rolig, respektfullt rom der du kan snakke åpent om det som er vanskelig — uten henvisning.
       </p>
-      <div class="btn-group reveal reveal-delay-4">
+      <div class="btn-group reveal reveal-delay-4" style="transition-delay:.62s;">
         <a href="tel:+4722220850" class="btn-primary">📞 Ring for time</a>
         <a href="#om-meg" class="btn-ghost">Les mer om meg</a>
       </div>
@@ -1362,7 +1234,7 @@
           <div class="praktisk-grid">
             <div class="praktisk-badge">
               <span class="pb-dot"></span>
-              Ingen henvisning
+              Henvisning ikke påkrevd
             </div>
             <div class="praktisk-badge">
               <span class="pb-dot"></span>
@@ -1480,29 +1352,7 @@
       btn.setAttribute('aria-expanded', false);
     }
 
-    /* ── Nav contact dropdown ── */
-    const kontaktBtn = document.getElementById('nav-kontakt-btn');
-    const dropdown   = document.getElementById('nav-dropdown');
 
-    function closeDropdown() {
-      dropdown.classList.remove('open');
-      kontaktBtn.classList.remove('active');
-      kontaktBtn.setAttribute('aria-expanded', false);
-      kontaktBtn.textContent = 'Kontakt \u25be';
-    }
-
-    kontaktBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = dropdown.classList.toggle('open');
-      kontaktBtn.classList.toggle('active', isOpen);
-      kontaktBtn.setAttribute('aria-expanded', isOpen);
-      kontaktBtn.textContent = isOpen ? 'Kontakt \u25b4' : 'Kontakt \u25be';
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!kontaktBtn.contains(e.target) && !dropdown.contains(e.target)) closeDropdown();
-    });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDropdown(); });
 
     /* ── Reveal on scroll ───── */
     const reveals = document.querySelectorAll('.reveal');
