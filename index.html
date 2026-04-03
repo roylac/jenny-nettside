@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jenny Toftner — Fysioterapeut & Klinisk Sexolog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────── */
+    :root {
+      --white:      #FFFFFF;
+      --off-white:  #FAF8F5;
+      --blush:      #C8938D;
+      --blush-light:#EDD9D6;
+      --blush-pale: #F7F0EE;
+      --ink:        #252320;
+      --ink-mid:    #5A5754;
+      --ink-light:  #9A9693;
+      --rule:       #E4DDD9;
+
+      --serif:  'Cormorant Garamond', Georgia, serif;
+      --sans:   'DM Sans', system-ui, sans-serif;
+
+      --max-w:  1100px;
+      --gutter: clamp(1.5rem, 5vw, 4rem);
+    }
+
+    /* ── RESET ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── GRAIN OVERLAY ──────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: .018;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px;
+    }
+
+    /* ── UTILITY ────────────────────────────────────── */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .rule { height: 1px; background: var(--rule); border: none; }
+    .label {
+      font-family: var(--sans);
+      font-size: .76rem;        /* was .68 */
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--blush);
+    }
+
+    /* ── FADE-IN ANIMATION ──────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .22s; }
+    .reveal-delay-3 { transition-delay: .36s; }
+    .reveal-delay-4 { transition-delay: .5s; }
+
+    /* ── NAVIGATION ─────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s;
+    }
+    nav.scrolled { border-color: var(--rule); }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      font-weight: 400;
+      letter-spacing: .04em;
+      color: var(--ink);
+    }
+    .nav-logo span { color: var(--blush); }
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .82rem;        /* was .78 */
+      font-weight: 400;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      transition: color .2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--blush);
+      transition: width .3s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--white) !important;
+      background: var(--blush);
+      padding: .55rem 1.2rem;
+      border-radius: 2px;
+      transition: background .25s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: #b5827c !important; }
+    .nav-cta.active { background: #b5827c !important; }
+
+    /* ── NAV CONTACT DROPDOWN ───────────────────────── */
+    .nav-contact-wrap { position: relative; }
+    .nav-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 14px);
+      right: 0;
+      width: 340px;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      box-shadow: 0 8px 40px rgba(37,35,32,.10), 0 2px 8px rgba(37,35,32,.06);
+      z-index: 200;
+      overflow: hidden;
+      animation: dropIn .2s ease;
+    }
+    .nav-dropdown.open { display: block; }
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    /* small arrow pointer */
+    .nav-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -6px; right: 18px;
+      width: 11px; height: 11px;
+      background: var(--white);
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      transform: rotate(45deg);
+    }
+    .nd-header {
+      background: var(--blush-pale);
+      padding: .9rem 1.2rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .nd-clinic {
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: .15rem;
+    }
+    .nd-clinic-name {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .nd-body { padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: .75rem; }
+    .nd-phone {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      background: var(--blush);
+      color: var(--white);
+      border-radius: 3px;
+      padding: .7rem 1rem;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      letter-spacing: .04em;
+      transition: background .2s;
+      text-decoration: none;
+    }
+    .nd-phone:hover { background: #b5827c; }
+    .nd-phone-label {
+      font-family: var(--sans);
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      opacity: .85;
+      display: block;
+      margin-bottom: .1rem;
+    }
+    .nd-row {
+      display: flex;
+      align-items: flex-start;
+      gap: .7rem;
+      font-size: .84rem;
+      color: var(--ink-mid);
+      line-height: 1.45;
+    }
+    .nd-row-icon { font-size: .9rem; min-width: 1.1rem; padding-top: .05rem; }
+    .nd-row a { color: var(--blush); }
+    .nd-row a:hover { text-decoration: underline; }
+    .nd-footer {
+      padding: .75rem 1.2rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .nd-footer a {
+      font-size: .76rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nd-footer a:hover { color: var(--blush); }
+    .nd-footer-sep { color: var(--rule); font-size: .8rem; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--ink);
+      transition: all .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+      padding: 1.5rem var(--gutter) 2rem;
+      z-index: 99;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: .9rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      padding-bottom: .8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ── HERO ───────────────────────────────────────── */
+    #hjem {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding-block: 9rem 6rem;
+      background: var(--off-white);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-circle { position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero-bg-circle-1 {
+      width: 520px; height: 520px;
+      top: -120px; right: -100px;
+      background: radial-gradient(circle, var(--blush-light) 0%, transparent 70%);
+      opacity: .45;
+    }
+    .hero-bg-circle-2 {
+      width: 360px; height: 360px;
+      bottom: -80px; left: -60px;
+      background: radial-gradient(circle, var(--blush-light) 0%, transparent 70%);
+      opacity: .3;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 760px;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+    .hero-eyebrow .line { flex: 1; max-width: 48px; height: 1px; background: var(--blush); }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -.01em;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+    .hero-title em { font-style: italic; color: var(--blush); }
+    .hero-subtitle {
+      font-family: var(--serif);
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ink-mid);
+      margin-bottom: 2.8rem;
+      line-height: 1.5;
+    }
+    .hero-desc {
+      font-size: .96rem;
+      color: var(--ink-mid);
+      max-width: 500px;
+      margin-inline: auto;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-block;
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      background: var(--blush);
+      color: var(--white);
+      padding: .85rem 2rem;
+      border-radius: 2px;
+      transition: background .25s, transform .2s;
+    }
+    .btn-primary:hover { background: #b5827c; transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-block;
+      font-size: .82rem;
+      font-weight: 400;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      padding: .85rem 2rem;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      transition: border-color .25s, color .25s;
+    }
+    .btn-ghost:hover { border-color: var(--blush); color: var(--blush); }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      color: var(--ink-light);
+      font-size: .74rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--blush), transparent);
+      animation: scrollDrop 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollDrop {
+      0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      40%  { opacity: 1; transform: scaleY(1); transform-origin: top; }
+      80%  { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+      100% { opacity: 0; }
+    }
+
+    /* ── SECTION GENERIC ────────────────────────────── */
+    section { padding-block: clamp(4rem, 10vw, 8rem); }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.2rem;
+      margin-bottom: 3.5rem;
+    }
+    .section-header hr { flex: 1; height: 1px; background: var(--rule); border: none; }
+
+    /* ── OM MEG ─────────────────────────────────────── */
+    #om-meg { background: var(--white); }
+    .om-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+    .om-image-wrap { position: relative; }
+    .om-portrait {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--blush-pale);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    /* Soft abstract portrait illustration */
+    .portrait-art {
+      position: relative;
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, var(--blush-pale) 0%, #eeddd9 60%, #e8cec9 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .portrait-art::before {
+      content: '';
+      position: absolute;
+      bottom: -10%; left: 50%;
+      transform: translateX(-50%);
+      width: 65%; height: 90%;
+      background: linear-gradient(180deg, #d4a09a 0%, #c48880 100%);
+      border-radius: 48% 52% 10% 10% / 42% 42% 0 0;
+    }
+    .portrait-art::after {
+      content: '';
+      position: absolute;
+      bottom: 48%; left: 50%;
+      transform: translateX(-50%);
+      width: 40%; height: 42%;
+      background: linear-gradient(180deg, #e8c5c0 0%, #d4a09a 100%);
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0,0,0,.06);
+    }
+    .portrait-hair {
+      position: absolute;
+      bottom: 58%; left: 50%;
+      transform: translateX(-50%);
+      width: 48%; height: 28%;
+      background: #8B6B5E;
+      border-radius: 50% 50% 0 0;
+      z-index: 1;
+    }
+    .om-accent-card {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      background: var(--blush);
+      color: var(--white);
+      padding: 1.4rem 1.6rem;
+      border-radius: 2px;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 300;
+      font-style: italic;
+      max-width: 200px;
+      line-height: 1.4;
+      box-shadow: 0 8px 32px rgba(200,147,141,.25);
+    }
+    .om-text h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      line-height: 1.18;
+      margin-bottom: 1.5rem;
+      letter-spacing: -.01em;
+    }
+    .om-text h2 em { font-style: italic; color: var(--blush); }
+    .om-text p {
+      color: var(--ink-mid);
+      font-size: .94rem;
+      margin-bottom: 1.1rem;
+      line-height: 1.85;
+    }
+
+    /* Pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1.8rem;
+      margin-bottom: 2.2rem;
+    }
+    .pill {
+      font-size: .76rem;        /* was .7 */
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .38rem .9rem;
+      border: 1px solid var(--blush-light);
+      border-radius: 20px;
+      color: var(--blush);
+      background: var(--blush-pale);
+    }
+
+    /* Credentials */
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem 2rem;
+      margin-top: 2.2rem;
+    }
+    .cred-group h4 {
+      font-family: var(--sans);
+      font-size: .76rem;        /* was .68 */
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: .9rem;
+    }
+    .cred-item {
+      display: flex;
+      gap: .8rem;
+      margin-bottom: .9rem;
+      align-items: flex-start;
+    }
+    .cred-dot {
+      width: 5px; height: 5px;
+      min-width: 5px;
+      border-radius: 50%;
+      background: var(--blush);
+      margin-top: .52rem;
+    }
+    .cred-item p {
+      font-size: .86rem;        /* was .82 */
+      color: var(--ink-mid);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .cred-item p strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ── TJENESTER ──────────────────────────────────── */
+    #tjenester { background: var(--off-white); }
+    .tjenester-intro {
+      max-width: 580px;
+      margin-bottom: 4rem;
+    }
+    .tjenester-intro p {
+      color: var(--ink-mid);
+      font-size: .94rem;
+      line-height: 1.85;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+    .service-card {
+      background: var(--white);
+      padding: clamp(1.8rem, 3vw, 2.8rem);
+      position: relative;
+      transition: background .25s;
+    }
+    .service-card:hover { background: var(--blush-pale); }
+    .service-num {
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--blush-light);
+      line-height: 1;
+      margin-bottom: 1.2rem;
+      transition: color .25s;
+    }
+    .service-card:hover .service-num { color: var(--blush); }
+    .service-card h3 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin-bottom: .8rem;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .service-card p {
+      font-size: .88rem;
+      color: var(--ink-mid);
+      line-height: 1.8;
+    }
+    .service-tag {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-size: .76rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--blush);
+      font-weight: 500;
+    }
+    .service-tag.spesial {
+      background: var(--blush);
+      color: var(--white);
+      padding: .2rem .6rem;
+      border-radius: 2px;
+    }
+
+    /* ── TILNÆRMING ─────────────────────────────────── */
+    #tilnaerming { background: var(--white); }
+    .tilnaerming-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: center;
+    }
+    .tilnaerming-text h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.18;
+      margin-bottom: 1.5rem;
+    }
+    .tilnaerming-text h2 em { font-style: italic; color: var(--blush); }
+    .tilnaerming-text p {
+      color: var(--ink-mid);
+      font-size: .94rem;
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+    .quote-block {
+      background: var(--blush-pale);
+      border-left: 3px solid var(--blush);
+      padding: 1.8rem 2rem;
+      margin-top: 2rem;
+      border-radius: 0 2px 2px 0;
+    }
+    .quote-block p {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.65;
+    }
+    .values-list { list-style: none; margin-top: 2rem; }
+    .values-list li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--rule);
+      font-size: .9rem;
+      color: var(--ink-mid);
+      line-height: 1.7;
+    }
+    .values-list li:first-child { border-top: 1px solid var(--rule); }
+    .values-list li span.icon { font-size: 1rem; min-width: 1.4rem; color: var(--blush); }
+
+    /* ── SITAT ──────────────────────────────────────── */
+    #sitat {
+      background: var(--ink);
+      padding-block: clamp(5rem, 12vw, 9rem);
+    }
+    .sitat-inner {
+      text-align: center;
+      max-width: 700px;
+      margin-inline: auto;
+    }
+    .sitat-inner p {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.45;
+      letter-spacing: .01em;
+      margin-bottom: 1.5rem;
+    }
+    .sitat-inner cite {
+      font-family: var(--sans);
+      font-size: .8rem;         /* was .72 */
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--blush);
+      font-style: normal;
+    }
+    .sitat-ornament {
+      font-family: var(--serif);
+      font-size: 5rem;
+      color: var(--blush);
+      opacity: .25;
+      line-height: .8;
+      margin-bottom: .5rem;
+    }
+
+    /* ── KONTAKT ────────────────────────────────────── */
+    #kontakt { background: var(--off-white); }
+    .kontakt-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+    .kontakt-intro h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.18;
+      margin-bottom: 1.2rem;
+    }
+    .kontakt-intro h2 em { font-style: italic; color: var(--blush); }
+    .kontakt-intro > p {
+      color: var(--ink-mid);
+      font-size: .94rem;
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+
+    /* Big phone CTA */
+    .phone-cta {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      background: var(--white);
+      border: 1px solid var(--blush-light);
+      border-radius: 3px;
+      padding: 1.4rem 1.8rem;
+      margin-bottom: 2rem;
+      transition: border-color .25s, box-shadow .25s;
+      text-decoration: none;
+    }
+    .phone-cta:hover {
+      border-color: var(--blush);
+      box-shadow: 0 4px 20px rgba(200,147,141,.15);
+    }
+    .phone-cta-icon {
+      width: 44px; height: 44px;
+      min-width: 44px;
+      background: var(--blush);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    .phone-cta-text .pct-label {
+      font-size: .76rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      font-weight: 500;
+      margin-bottom: .15rem;
+    }
+    .phone-cta-text .pct-number {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: .04em;
+    }
+    .phone-cta-text .pct-hint {
+      font-size: .8rem;
+      color: var(--ink-light);
+      margin-top: .1rem;
+    }
+
+    /* Practical info badges */
+    .praktisk-grid {
+      display: flex;
+      gap: .7rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .praktisk-badge {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      padding: .45rem .85rem;
+      font-size: .8rem;
+      color: var(--ink-mid);
+    }
+    .praktisk-badge .pb-dot {
+      width: 6px; height: 6px;
+      min-width: 6px;
+      border-radius: 50%;
+      background: #7aaf82;
+    }
+
+    /* Contact details */
+    .contact-details { display: flex; flex-direction: column; gap: 1.1rem; }
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .ci-icon {
+      width: 36px; height: 36px;
+      min-width: 36px;
+      background: var(--blush-pale);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: .95rem;
+    }
+    .ci-label {
+      font-size: .74rem;        /* was .65 */
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: .2rem;
+      font-weight: 500;
+    }
+    .ci-value {
+      font-size: .9rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .ci-value a { color: var(--blush); transition: opacity .2s; }
+    .ci-value a:hover { opacity: .75; }
+
+    /* Map placeholder */
+    .map-wrap {
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+    }
+    .map-placeholder {
+      background: var(--blush-pale);
+      aspect-ratio: 4/3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      color: var(--ink-mid);
+      font-size: .86rem;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Simple illustrated map */
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(200,147,141,.12) 38px, rgba(200,147,141,.12) 39px),
+        repeating-linear-gradient(90deg, transparent, transparent 38px, rgba(200,147,141,.12) 38px, rgba(200,147,141,.12) 39px);
+    }
+    .map-pin {
+      font-size: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .map-label {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-size: .84rem;
+      color: var(--ink-mid);
+      font-style: italic;
+    }
+    .map-open-link {
+      position: relative;
+      z-index: 1;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--blush);
+      font-weight: 500;
+      border-bottom: 1px solid var(--blush-light);
+      padding-bottom: 1px;
+      transition: border-color .2s;
+    }
+    .map-open-link:hover { border-color: var(--blush); }
+
+    /* Instagram */
+    .insta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      margin-top: .4rem;
+      font-size: .84rem;
+      color: var(--ink-mid);
+      transition: color .2s;
+    }
+    .insta-link:hover { color: var(--blush); }
+    .insta-icon {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: .75rem;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--rule);
+      padding-block: 2.5rem;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo { font-family: var(--serif); font-size: 1rem; font-weight: 400; }
+    .footer-logo span { color: var(--blush); }
+    .footer-links { display: flex; gap: 1.8rem; list-style: none; }
+    .footer-links a {
+      font-size: .8rem;         /* was .72 */
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--blush); }
+    .footer-copy {
+      font-size: .8rem;         /* was .72 */
+      color: var(--ink-light);
+    }
+
+    /* ── KLINIKK BANNER (om-meg) ────────────────────── */
+    .klinikk-banner {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--off-white);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--blush);
+      border-radius: 2px;
+      padding: .9rem 1.2rem;
+      margin-top: 1.8rem;
+    }
+    .klinikk-banner-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .klinikk-banner-text .kb-label {
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: .15rem;
+    }
+    .klinikk-banner-text .kb-name {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .klinikk-banner-text .kb-sub {
+      font-size: .8rem;
+      color: var(--ink-mid);
+      margin-top: .1rem;
+    }
+    .klinikk-banner-text .kb-sub a { color: var(--blush); }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .om-grid, .tilnaerming-grid, .kontakt-layout { grid-template-columns: 1fr; }
+      .om-image-wrap { max-width: 420px; }
+      .om-accent-card { bottom: -1rem; right: 0; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .credentials-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="main-nav">
+    <div class="nav-inner">
+      <a href="#hjem" class="nav-logo">Jenny <span>Toftner</span></a>
+      <ul class="nav-links">
+        <li><a href="#om-meg">Om meg</a></li>
+        <li><a href="#tjenester">Tjenester</a></li>
+        <li><a href="#tilnaerming">Tilnærming</a></li>
+        <li class="nav-contact-wrap">
+          <button class="nav-cta" id="nav-kontakt-btn" aria-expanded="false" aria-haspopup="true">Kontakt ▾</button>
+          <div class="nav-dropdown" id="nav-dropdown" role="dialog" aria-label="Kontaktinformasjon">
+            <div class="nd-header">
+              <div class="nd-clinic">Tilknyttet klinikk</div>
+              <div class="nd-clinic-name">Storo og Nydalen Mensendieck-Fysioterapi</div>
+            </div>
+            <div class="nd-body">
+              <a href="tel:+4722220850" class="nd-phone">
+                <span>📞</span>
+                <span>
+                  <span class="nd-phone-label">Ring for time</span>
+                  22 22 08 50
+                </span>
+              </a>
+              <div class="nd-row">
+                <span class="nd-row-icon">✉</span>
+                <span><a href="mailto:storo@mensendieck-fysioterapi.no">storo@mensendieck-fysioterapi.no</a></span>
+              </div>
+              <div class="nd-row">
+                <span class="nd-row-icon">📍</span>
+                <span>Vitaminveien 6, 0843 Oslo</span>
+              </div>
+              <div class="nd-row">
+                <span class="nd-row-icon">🌐</span>
+                <span><a href="https://www.mensendieck-fysioterapi.no" target="_blank" rel="noopener">mensendieck-fysioterapi.no</a></span>
+              </div>
+            </div>
+            <div class="nd-footer">
+              <a href="#kontakt" onclick="closeDropdown()">Se kart og mer info</a>
+              <span class="nd-footer-sep">·</span>
+              <a href="https://www.instagram.com/bekkenbunnen/" target="_blank" rel="noopener">@bekkenbunnen</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Meny" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#om-meg"      onclick="closeMobile()">Om meg</a>
+    <a href="#tjenester"   onclick="closeMobile()">Tjenester</a>
+    <a href="#tilnaerming" onclick="closeMobile()">Tilnærming</a>
+    <a href="#kontakt"     onclick="closeMobile()">Kontakt</a>
+    <a href="tel:+4722220850" onclick="closeMobile()" style="color:var(--blush); font-weight:500;">📞 22 22 08 50</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hjem">
+    <div class="hero-bg-circle hero-bg-circle-1"></div>
+    <div class="hero-bg-circle hero-bg-circle-2"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal">
+        <span class="line"></span>
+        <span class="label">Spesialist i kvinnehelse · Oslo</span>
+        <span class="line"></span>
+      </div>
+      <h1 class="hero-title reveal reveal-delay-1">
+        Kropp, seksualitet<br>og <em>velvære</em>
+      </h1>
+      <p class="hero-subtitle reveal reveal-delay-2">
+        Faglig trygg hjelp for hele deg — fra bekkenbunnen til det intime.
+      </p>
+      <p class="hero-desc reveal reveal-delay-3">
+        Jeg er fysioterapeut med spesialisering i kvinnehelse, autorisert klinisk sexolog og parterapeut. Hos meg får du et rolig, respektfullt rom der du kan snakke åpent om det som er vanskelig — uten henvisning.
+      </p>
+      <div class="btn-group reveal reveal-delay-4">
+        <a href="tel:+4722220850" class="btn-primary">📞 Ring for time</a>
+        <a href="#om-meg" class="btn-ghost">Les mer om meg</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- OM MEG -->
+  <section id="om-meg">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">Om meg</span>
+        <hr class="rule" />
+      </div>
+      <div class="om-grid">
+
+        <div class="om-image-wrap reveal">
+          <div class="om-portrait">
+            <div class="portrait-art">
+              <div class="portrait-hair"></div>
+            </div>
+          </div>
+          <div class="om-accent-card">
+            "Kroppen din bærer mer enn smerter — den bærer historier."
+          </div>
+        </div>
+
+        <div class="om-text">
+          <p class="label reveal">Fysioterapeut · Klinisk Sexolog NACS · Parterapeut</p>
+          <h2 class="reveal reveal-delay-1">Hei, jeg er<br><em>Jenny Toftner</em></h2>
+          <p class="reveal reveal-delay-2">
+            Med et brennende engasjement for kvinnehelse har jeg dedikert karrieren min til nettopp dette feltet. Jeg jobber ved Storo og Nydalen Mensendieck-Fysioterapi i Oslo, og er en av få i Norge med kombinert kompetanse innen fysioterapi, klinisk sexologi og parterapi.
+          </p>
+          <p class="reveal reveal-delay-2">
+            Spesialtemaene mine er smerte ved sex, vulvodyni og vaginisme — tilstander mange lever med i årevis uten å få riktig hjelp. Jeg er også aktiv foredragsholder og bidrar gjerne i media for å spre kunnskap om seksuell helse.
+          </p>
+
+          <div class="klinikk-banner reveal reveal-delay-2">
+            <div class="klinikk-banner-icon">🏥</div>
+            <div class="klinikk-banner-text">
+              <div class="kb-label">Tilknyttet klinikk</div>
+              <div class="kb-name">Storo og Nydalen Mensendieck-Fysioterapi AS</div>
+              <div class="kb-sub">Vitaminveien 6, 0843 Oslo &nbsp;·&nbsp; <a href="https://www.mensendieck-fysioterapi.no" target="_blank" rel="noopener">mensendieck-fysioterapi.no</a></div>
+            </div>
+          </div>
+
+          <div class="pill-row reveal reveal-delay-3">
+            <span class="pill">Vulvodyni</span>
+            <span class="pill">Vaginisme</span>
+            <span class="pill">Bekkenbunnen</span>
+            <span class="pill">Parterapi</span>
+            <span class="pill">Postpartum</span>
+            <span class="pill">Lystproblematikk</span>
+          </div>
+
+          <div class="credentials-grid reveal reveal-delay-3">
+            <div class="cred-group">
+              <h4>Utdanning</h4>
+              <div class="cred-item">
+                <div class="cred-dot"></div>
+                <p><strong>Autorisert klinisk sexolog, NACS</strong>Spesialisering i smerte- og lystproblematikk</p>
+              </div>
+              <div class="cred-item">
+                <div class="cred-dot"></div>
+                <p><strong>Par- og familieterapeut</strong>VID Vitenskapelige Høgskole, Oslo</p>
+              </div>
+              <div class="cred-item">
+                <div class="cred-dot"></div>
+                <p><strong>Fysioterapeut — Kvinnehelse</strong>Videreutdanning bekkenbunnen</p>
+              </div>
+            </div>
+            <div class="cred-group">
+              <h4>Tilknytning</h4>
+              <div class="cred-item">
+                <div class="cred-dot"></div>
+                <p><strong>Norsk Sexologisk Forening</strong>Autorisert medlem, NACS</p>
+              </div>
+              <div class="cred-item">
+                <div class="cred-dot"></div>
+                <p><strong>Storo & Nydalen Mensendieck</strong>Fysioterapeut med driftstilskudd</p>
+              </div>
+              <div class="cred-item">
+                <div class="cred-dot"></div>
+                <p><strong>Media & Foredrag</strong>Aktiv foredragsholder og mediekontakt</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TJENESTER -->
+  <section id="tjenester">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">Tjenester</span>
+        <hr class="rule" />
+      </div>
+      <div class="tjenester-intro reveal">
+        <p>
+          Jeg tar imot enkeltpersoner og par — uten henvisning. Som fysioterapeut med driftstilskudd har jeg refusjonsrett, noe som betyr at du kan få stønad fra HELFO for fysioterapibehandling.
+        </p>
+      </div>
+      <div class="services-grid reveal">
+
+        <div class="service-card">
+          <div class="service-num">01</div>
+          <h3>Smerte ved sex, Vulvodyni & Vaginisme</h3>
+          <p>Mitt spesialfelt. Undersøkelse og behandling av smertetilstander i underlivet — fysisk, psykologisk og relasjonelt. Du skal ikke leve med dette alene.</p>
+          <span class="service-tag spesial">Spesialfelt</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">02</div>
+          <h3>Bekkenbunnsfysioterapi</h3>
+          <p>Behandling ved inkontinens, prolaps, bekkenleddsplager, postpartum rehabilitering og fødselsskader — inkludert arr etter keisersnitt og rifter.</p>
+          <span class="service-tag">Fysioterapi</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">03</div>
+          <h3>Klinisk Sexologi</h3>
+          <p>Individuelle samtaler om seksuell funksjon, lyst, orgasme, identitet og seksuelle smertetilstander. Evidensbasert og alltid med respekt for din opplevelse.</p>
+          <span class="service-tag">Sexologi</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">04</div>
+          <h3>Parterapi & Samliv</h3>
+          <p>Veiledning for par om seksualitet, nærhet, kommunikasjon og lyst. Utdannet par- og familieterapeut ved VID Oslo. Trygt rom for begge.</p>
+          <span class="service-tag">Parterapi</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">05</div>
+          <h3>Lystproblematikk</h3>
+          <p>Lavt eller manglende seksuelt begjær hos enkeltpersoner og par. Vi ser på kroppslige, hormonelle, relasjonelle og psykologiske faktorer samlet.</p>
+          <span class="service-tag">Sexologi</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">06</div>
+          <h3>Foredrag & Undervisning</h3>
+          <p>Aktiv foredragsholder med stort engasjement for å spre kunnskap om seksuell helse. Tilbyr undervisning for helsepersonell, bedrifter og privatpersoner. Tar gjerne mediehenvendelser.</p>
+          <span class="service-tag">Foredrag</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TILNÆRMING -->
+  <section id="tilnaerming">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">Min tilnærming</span>
+        <hr class="rule" />
+      </div>
+      <div class="tilnaerming-grid">
+
+        <div class="tilnaerming-text reveal">
+          <h2>Faglig trygghet<br>møter <em>varmt nærvær</em></h2>
+          <p>
+            Jeg tror på en helhetlig tilnærming der kropp, følelser og livserfaringer henger uløselig sammen. Mange av dem jeg møter, har ventet lenge med å søke hjelp — og det er noe jeg tar på alvor.
+          </p>
+          <p>
+            Hos meg er det ingenting som er for intimt, for pinlig eller for lite til å ta opp. Jeg jobber alltid innenfor etiske og faglige rammer, og din trygghet og integritet er alltid i sentrum.
+          </p>
+          <div class="quote-block">
+            <p>"Å kjenne seg sett og tatt på alvor er en forutsetning for å heles — det er det jeg strekker meg etter i hvert eneste møte."</p>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-2">
+          <ul class="values-list">
+            <li>
+              <span class="icon">✦</span>
+              <div>
+                <strong style="font-size:.9rem; color:var(--ink); font-weight:500;">Evidensbasert behandling</strong>
+                All behandling er forankret i oppdatert forskning og faglige retningslinjer innen fysioterapi, sexologi og parterapi.
+              </div>
+            </li>
+            <li>
+              <span class="icon">✦</span>
+              <div>
+                <strong style="font-size:.9rem; color:var(--ink); font-weight:500;">Ingen henvisning nødvendig</strong>
+                Du kan kontakte meg direkte. Har du behov for fysioterapi, kan du søke refusjon fra HELFO — jeg har driftstilskudd og refusjonsrett.
+              </div>
+            </li>
+            <li>
+              <span class="icon">✦</span>
+              <div>
+                <strong style="font-size:.9rem; color:var(--ink); font-weight:500;">Taushetsplikt & trygghet</strong>
+                Det du deler med meg forblir hos meg. Et trygt og fortrolig rom er grunnlaget for all god terapi.
+              </div>
+            </li>
+            <li>
+              <span class="icon">✦</span>
+              <div>
+                <strong style="font-size:.9rem; color:var(--ink); font-weight:500;">Inkluderende og ikke-fordømmende</strong>
+                Jeg ønsker alle velkommen, uavhengig av bakgrunn, kropp, orientering eller erfaringer.
+              </div>
+            </li>
+            <li>
+              <span class="icon">✦</span>
+              <div>
+                <strong style="font-size:.9rem; color:var(--ink); font-weight:500;">Samarbeid og medbestemmelse</strong>
+                Du er ekspert på din egen kropp. Jeg bidrar med kunnskap — vi finner veien fremover <em>sammen</em>.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SITAT / DARK SECTION -->
+  <section id="sitat">
+    <div class="container">
+      <div class="sitat-inner reveal">
+        <div class="sitat-ornament">"</div>
+        <p>Seksuell helse er en grunnleggende del av et menneskes totale helse og livskvalitet — og den fortjener å bli tatt like seriøst som alle andre helsebehov.</p>
+        <cite>— Jenny Toftner, Autorisert klinisk sexolog NACS & Fysioterapeut</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">Kontakt & Time</span>
+        <hr class="rule" />
+      </div>
+      <div class="kontakt-layout">
+
+        <!-- Left: intro + phone CTA + practical -->
+        <div class="kontakt-intro reveal">
+          <h2>Ta det<br><em>første steget</em></h2>
+          <p>
+            Ring oss for å bestille time hos Jenny. Ingen henvisning er nødvendig — alle er velkomne. Fysioterapibehandling kan gi refusjon fra HELFO.
+          </p>
+
+          <a href="tel:+4722220850" class="phone-cta">
+            <div class="phone-cta-icon">📞</div>
+            <div class="phone-cta-text">
+              <div class="pct-label">Ring for time</div>
+              <div class="pct-number">22 22 08 50</div>
+              <div class="pct-hint">Storo & Nydalen Mensendieck</div>
+            </div>
+          </a>
+
+          <div class="praktisk-grid">
+            <div class="praktisk-badge">
+              <span class="pb-dot"></span>
+              Ingen henvisning
+            </div>
+            <div class="praktisk-badge">
+              <span class="pb-dot"></span>
+              Refusjonsrett HELFO
+            </div>
+            <div class="praktisk-badge">
+              <span class="pb-dot"></span>
+              Enkeltpersoner & par
+            </div>
+            <div class="praktisk-badge">
+              <span class="pb-dot"></span>
+              Mediehenvendelser: Ja
+            </div>
+          </div>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="ci-icon">📍</div>
+              <div>
+                <div class="ci-label">Adresse</div>
+                <div class="ci-value">
+                  Storo og Nydalen Mensendieck-Fysioterapi AS<br>
+                  Vitaminveien 6, 0843 Oslo
+                </div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon">✉</div>
+              <div>
+                <div class="ci-label">E-post</div>
+                <div class="ci-value"><a href="/cdn-cgi/l/email-protection#5f2c2b302d301f323a312c3a313b363a3c347239262c36302b3a2d3e2f36713130"><span class="__cf_email__" data-cfemail="a0d3d4cfd2cfe0cdc5ced3c5cec4c9c5c3cb8dc6d9d3c9cfd4c5d2c1d0c98ececf">[email&#160;protected]</span></a></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon">🌐</div>
+              <div>
+                <div class="ci-label">Klinikk</div>
+                <div class="ci-value"><a href="https://www.mensendieck-fysioterapi.no" target="_blank" rel="noopener">www.mensendieck-fysioterapi.no</a></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon" style="background:none; padding:0;">
+                <div class="insta-icon">▣</div>
+              </div>
+              <div>
+                <div class="ci-label">Instagram</div>
+                <div class="ci-value">
+                  <a href="https://www.instagram.com/bekkenbunnen/" target="_blank" rel="noopener" class="insta-link">@bekkenbunnen</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: map -->
+        <div class="reveal reveal-delay-2">
+          <div class="map-wrap">
+            <div class="map-placeholder">
+              <div class="map-pin">📍</div>
+              <div class="map-label">
+                Vitaminveien 6, 0843 Oslo<br>
+                <em style="font-size:.8rem; font-family: var(--serif);">Storo & Nydalen</em>
+              </div>
+              <a href="https://maps.google.com/?q=Vitaminveien+6+0843+Oslo" target="_blank" rel="noopener" class="map-open-link">
+                Åpne i Google Maps →
+              </a>
+            </div>
+          </div>
+          <div style="margin-top:1.4rem; padding:1.4rem; background:var(--white); border:1px solid var(--rule); border-radius:2px;">
+            <p style="font-size:.82rem; color:var(--ink-mid); line-height:1.75;">
+              <strong style="color:var(--ink); font-weight:500; display:block; margin-bottom:.4rem;">Praktisk informasjon</strong>
+              Klinikken ligger sentralt ved Storo og Nydalen i Oslo, med enkel tilgang fra T-bane og buss. Parkering i nærheten. Ønsker du mer informasjon om klinikken, se <a href="https://www.mensendieck-fysioterapi.no" target="_blank" style="color:var(--blush);">mensendieck-fysioterapi.no</a>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Jenny <span>Toftner</span></div>
+        <ul class="footer-links">
+          <li><a href="#om-meg">Om meg</a></li>
+          <li><a href="#tjenester">Tjenester</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+          <li><a href="https://www.instagram.com/bekkenbunnen/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+        <p class="footer-copy">© 2025 Jenny Toftner · Autorisert klinisk sexolog NACS · Fysioterapeut</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Scroll nav shadow ──── */
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    /* ── Hamburger ──────────── */
+    const btn  = document.getElementById('hamburger');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+    });
+    function closeMobile() {
+      menu.classList.remove('open');
+      btn.classList.remove('open');
+      btn.setAttribute('aria-expanded', false);
+    }
+
+    /* ── Nav contact dropdown ── */
+    const kontaktBtn = document.getElementById('nav-kontakt-btn');
+    const dropdown   = document.getElementById('nav-dropdown');
+
+    function closeDropdown() {
+      dropdown.classList.remove('open');
+      kontaktBtn.classList.remove('active');
+      kontaktBtn.setAttribute('aria-expanded', false);
+      kontaktBtn.textContent = 'Kontakt \u25be';
+    }
+
+    kontaktBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dropdown.classList.toggle('open');
+      kontaktBtn.classList.toggle('active', isOpen);
+      kontaktBtn.setAttribute('aria-expanded', isOpen);
+      kontaktBtn.textContent = isOpen ? 'Kontakt \u25b4' : 'Kontakt \u25be';
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!kontaktBtn.contains(e.target) && !dropdown.contains(e.target)) closeDropdown();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDropdown(); });
+
+    /* ── Reveal on scroll ───── */
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    window.addEventListener('load', () => {
+      document.querySelectorAll('#hjem .reveal').forEach(el => el.classList.add('visible'));
+    });
+
+    /* ── Active nav highlight ── */
+    const sections = document.querySelectorAll('section[id]');
+    const navAs    = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+      navAs.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--blush)' : '';
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
